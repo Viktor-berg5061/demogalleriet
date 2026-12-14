@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://maleri-malare-stockholm.se/sitemap.xml

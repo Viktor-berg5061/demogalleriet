@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://el-elektriker-stockholm.se/sitemap.xml
