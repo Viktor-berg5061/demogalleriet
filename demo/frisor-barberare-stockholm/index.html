@@ -194,7 +194,7 @@
         </div>
         <figure class="intro__bild">
           <img src="assets/img/salong-interior.jpg" width="1600" height="1068" alt="Modern salong med svarta klippstolar, speglar och hyllor med hårvårdsprodukter" loading="lazy" decoding="async">
-          <figcaption><span>Salongsmiljö</span><span>Foto: Pexels</span></figcaption>
+          <figcaption><span>Salongsmiljö</span></figcaption>
         </figure>
       </div>
     </div>
@@ -609,7 +609,8 @@
             </div>
             <div class="falt">
               <label for="datum">Önskad dag</label>
-              <input id="datum" name="datum" type="date">
+              <input id="datum" name="datum" type="text" placeholder="ÅÅÅÅ-MM-DD" autocomplete="off" aria-describedby="datum-hjalp">
+              <p class="falt-hjalp" id="datum-hjalp">Valfritt. Skriv datum som 2026-12-20 – vi bekräftar exakt tid via sms.</p>
             </div>
             <div class="falt">
               <label for="tid">Önskad tid</label>
@@ -636,11 +637,11 @@
           </div>
           <label class="hp" for="_gotcha">Lämna detta fält tomt</label>
           <input class="hp" id="_gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+          <p class="form-status" role="status" aria-live="polite" tabindex="-1"></p>
           <div class="form-fot">
             <button class="btn btn--primary" type="submit">Skicka bokningsförfrågan</button>
             <p>Vi använder dina uppgifter bara för att boka tiden. Inget nyhetsbrev.</p>
           </div>
-          <p class="form-status" role="status" aria-live="polite"></p>
         </form>
       </div>
     </div>

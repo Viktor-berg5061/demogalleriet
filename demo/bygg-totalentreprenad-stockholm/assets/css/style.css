@@ -499,7 +499,8 @@ hr { border: 0; border-top: 1px solid var(--border); margin: var(--space-5) 0; }
     display: inline-flex;
     align-items: center;
     min-height: 48px;
-    padding: 0 12px;
+    padding: 0 11px;
+    white-space: nowrap;
     color: var(--ink);
     text-decoration: none;
     font-weight: 600;
@@ -556,16 +557,22 @@ hr { border: 0; border-top: 1px solid var(--border); margin: var(--space-5) 0; }
   object-fit: cover;
 }
 .mosaic__tile--hero { grid-column: span 2; grid-row: span 2; }
+/* Etiketten sitter uppe till vänster så att överdraget aldrig kan täcka den. */
 .mosaic__cap {
   position: absolute;
-  left: 0; bottom: 0;
-  padding: 7px 10px;
-  background: rgba(22, 30, 38, 0.78);
+  left: 0; top: 0;
+  padding: 7px 11px;
+  background: rgba(22, 30, 38, 0.86);
   color: var(--paper);
   font-family: var(--ff-mono);
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   letter-spacing: 0.07em;
   text-transform: uppercase;
+}
+/* Mobil: bara hero + två rutor — rubrik och CTA ska in i första skärmen. */
+@media (max-width: 859px) {
+  .mosaic__tile--c,
+  .mosaic__tile--d { display: none; }
 }
 @media (min-width: 860px) {
   .mosaic { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; grid-auto-rows: clamp(112px, 12.6vw, 190px); }
@@ -591,11 +598,29 @@ hr { border: 0; border-top: 1px solid var(--border); margin: var(--space-5) 0; }
   padding: clamp(24px, 3.2vw, 46px);
   box-shadow: var(--shadow-lift);
 }
-.hero-drag__panel h1 { max-width: 20ch; }
+.hero-drag__main h1 { max-width: 17ch; }
 .hero-drag__sub { font-size: var(--fs-lead); color: var(--fg-muted); max-width: 54ch; }
-@media (min-width: 860px) {
+.hero-drag__side { margin-top: var(--space-4); }
+.hero-side__note {
+  margin: var(--space-3) 0 0;
+  font-size: 0.92rem;
+  color: var(--fg-muted);
+  max-width: 42ch;
+}
+@media (min-width: 900px) {
   .hero-drag { margin-top: -96px; padding-inline: var(--gutter); }
-  .hero-drag__panel { max-width: 780px; }
+  /* Två spalter i stället för en smal panel med tom yta till höger. */
+  .hero-drag__panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(300px, 0.9fr);
+    gap: clamp(28px, 4vw, 64px);
+    align-items: start;
+  }
+  .hero-drag__side {
+    margin-top: 0;
+    padding-left: clamp(20px, 2.4vw, 38px);
+    border-left: 1px solid var(--border);
+  }
 }
 
 .hero-facts {
@@ -606,6 +631,7 @@ hr { border: 0; border-top: 1px solid var(--border); margin: var(--space-5) 0; }
   background: var(--border);
   border: 1px solid var(--border);
 }
+.hero-drag__side .hero-facts { margin-top: 0; }
 .hero-facts > div { background: var(--paper); padding: 12px 14px; }
 .hero-facts dt {
   font-family: var(--ff-mono);
@@ -619,10 +645,9 @@ hr { border: 0; border-top: 1px solid var(--border); margin: var(--space-5) 0; }
   margin: 0;
   font-family: var(--ff-display);
   font-weight: 800;
-  font-size: 1.28rem;
+  font-size: 1.18rem;
   letter-spacing: -0.02em;
 }
-@media (min-width: 720px) { .hero-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 /* ------------------------------------------------------ 8. Förtroendeband */
 .trust { background: var(--ink-2); color: var(--paper); }
@@ -1052,7 +1077,7 @@ hr { border: 0; border-top: 1px solid var(--border); margin: var(--space-5) 0; }
 .field__hint { font-size: 0.85rem; color: var(--fg-faint); }
 .field--error .field__input,
 .field--error .field__select,
-.field--error .field__textarea { border-color: #b3261e; }
+.field--error .field__textarea { border-color: #8a3a2c; }
 
 .choice-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .choice { display: inline-flex; align-items: center; }
@@ -1079,7 +1104,7 @@ hr { border: 0; border-top: 1px solid var(--border); margin: var(--space-5) 0; }
   display: none;
 }
 .form-status--ok { border-left-color: #1d7a45; background: #e8f4ec; display: block; }
-.form-status--err { border-left-color: #b3261e; background: #fbeceb; display: block; }
+.form-status--err { border-left-color: #8a3a2c; background: var(--concrete); display: block; }
 .form-status a { display: inline-flex; align-items: center; min-height: 44px; }
 
 .honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }

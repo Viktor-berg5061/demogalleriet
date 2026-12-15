@@ -6,13 +6,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kontakt och hitta hit | Frisör & Barberare Stockholm</title>
 <meta name="description" content="Hornstulls strand 14, 118 46 Stockholm. Ring 08-411 60 90, mejla boka@frisorbarberare.se eller skicka en bokningsförfrågan.">
-<link rel="canonical" href="https://frisorbarberarestockholm.se/kontakt.html">
+<link rel="canonical" href="https://frisorberarestockholm.se/kontakt.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="sv_SE">
 <meta property="og:site_name" content="Frisör &amp; Barberare Stockholm">
 <meta property="og:title" content="Kontakt och hitta hit | Frisör & Barberare Stockholm">
 <meta property="og:description" content="Hornstulls strand 14, 118 46 Stockholm. Ring 08-411 60 90, mejla boka@frisorbarberare.se eller skicka en bokningsförfrågan.">
-<meta property="og:url" content="https://frisorbarberarestockholm.se/kontakt.html">
+<meta property="og:url" content="https://frisorberarestockholm.se/kontakt.html">
 <meta property="og:image" content="https://frisorbarberarestockholm.se/assets/img/tvatt-basin.jpg">
 <meta name="theme-color" content="#1a1815">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -123,7 +123,6 @@
 </aside>
 
 <main id="innehall">
-
 <nav class="brodsmulor" aria-label="Brödsmulor"><div class="wrap"><ol><li><a href="index.html">Start</a></li><li><span aria-current="page">Kontakt</span></li></ol></div></nav>
 
 <section class="page-hero">
@@ -256,7 +255,8 @@
           </div>
           <div class="falt">
             <label for="datum">Önskad dag</label>
-            <input id="datum" name="datum" type="date">
+            <input id="datum" name="datum" type="text" placeholder="ÅÅÅÅ-MM-DD" autocomplete="off" aria-describedby="datum-hjalp">
+            <p class="falt-hjalp" id="datum-hjalp">Valfritt. Skriv datum som 2026-12-20 – vi bekräftar exakt tid via sms.</p>
           </div>
           <div class="falt">
             <label for="tid">Önskad tid</label>
@@ -283,11 +283,11 @@
         </div>
         <label class="hp" for="_gotcha">Lämna detta fält tomt</label>
         <input class="hp" id="_gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+        <p class="form-status" role="status" aria-live="polite" tabindex="-1"></p>
         <div class="form-fot">
           <button class="btn btn--primary" type="submit">Skicka bokningsförfrågan</button>
           <p>Vi använder dina uppgifter bara för att boka tiden. Inget nyhetsbrev.</p>
         </div>
-        <p class="form-status" role="status" aria-live="polite"></p>
       </form>
     </div>
   </div>
@@ -337,10 +337,9 @@
     </div>
   </div>
 </section>
-
-
-
 </main>
+
+
 
 <footer class="site-footer">
   <div class="wrap">

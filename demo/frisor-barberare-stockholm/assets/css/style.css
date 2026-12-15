@@ -15,7 +15,7 @@
   --yta-3: #fbf8f3;
   --text: #1b1916;
   --text-2: #4f4a42;
-  --text-3: #6b6459;
+  --text-3: #5f584e;
   --rubrik: #1b1916;
   --line: #d9d0c2;
   --line-strong: #b9ae9c;
@@ -209,7 +209,7 @@ em, .em { font-style: italic; }
 /* ---------------------------------------------------------- header */
 .topbar {
   background: var(--mork); color: var(--pa-mork-2);
-  font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase;
+  font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase;
 }
 .topbar__in { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; }
 .topbar a { display: inline-flex; align-items: center; min-height: 44px; }
@@ -225,6 +225,13 @@ em, .em { font-style: italic; }
 /* Startsidans mörka hero: transparent header med ljus text endast vid sidtopp. */
 body.har-hero .site-header:not(.is-stuck) { background: transparent; box-shadow: none; }
 body.har-hero .site-header:not(.is-stuck) .site-header__in { color: var(--pa-mork); }
+.site-header::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background: linear-gradient(180deg, rgba(16, 13, 10, 0.78) 0%, rgba(16, 13, 10, 0.52) 55%, rgba(16, 13, 10, 0) 100%);
+  opacity: 0; transition: opacity 0.3s var(--ease);
+}
+body.har-hero .site-header:not(.is-stuck)::before { opacity: 1; }
+.site-header > * { position: relative; z-index: 1; }
 .logo { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; color: inherit; }
 .logo__mark {
   width: 34px; height: 34px; border: 1px solid currentColor; border-radius: 50%;
@@ -305,14 +312,14 @@ body.har-hero .site-header:not(.is-stuck) .site-header__in { color: var(--pa-mor
 .hero__lead { color: rgba(255, 255, 255, 0.92); font-size: var(--fs-lg); line-height: 1.55; max-width: 44ch; margin-bottom: 32px; }
 .hero__cta { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
 .hero__cta .btn--ghost { color: #fff; }
-.hero__fot { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 34px; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255, 255, 255, 0.86); }
+.hero__fot { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 34px; font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255, 255, 255, 0.86); }
 .hero__fot span { display: inline-flex; align-items: center; gap: 8px; }
 .hero__fot span::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--koppar-300); }
 
 /* ---------------------------------------------------------- ticker-band */
 .ticker { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--yta-3); }
 .ticker__in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 28px; padding-block: 12px; }
-.ticker span { font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-2); display: inline-flex; align-items: center; gap: 10px; min-height: 32px; }
+.ticker span { font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-2); display: inline-flex; align-items: center; gap: 10px; min-height: 32px; }
 .ticker span::before { content: ""; width: 4px; height: 4px; background: var(--accent); border-radius: 50%; }
 
 /* ---------------------------------------------------------- intro (redaktionell tvåspalt) */
@@ -325,7 +332,7 @@ body.har-hero .site-header:not(.is-stuck) .site-header__in { color: var(--pa-mor
 .intro__cols .signatur { margin-top: 20px; display: block; }
 .intro__bild { position: relative; margin-top: clamp(32px, 4vw, 56px); }
 .intro__bild img { width: 100%; aspect-ratio: 16 / 8.4; object-fit: cover; }
-.intro__bild figcaption { display: flex; justify-content: space-between; gap: 16px; padding-top: 12px; font-size: 0.8rem; color: var(--text-3); }
+.intro__bild figcaption { display: flex; justify-content: space-between; gap: 16px; padding-top: 12px; font-size: 0.85rem; color: var(--text-3); }
 
 /* ---------------------------------------------------------- tjänstekort */
 .svc-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); }
@@ -335,7 +342,7 @@ body.har-hero .site-header:not(.is-stuck) .site-header__in { color: var(--pa-mor
 .svc-card:hover .svc-card__media img { transform: scale(1.035); }
 .svc-card__nr { position: absolute; left: 14px; top: 14px; z-index: 2; font-size: 0.7rem; letter-spacing: 0.14em; color: #fff; background: rgba(20, 16, 12, 0.55); padding: 5px 9px; backdrop-filter: blur(4px); }
 .svc-card__body { padding-top: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-.svc-card__meta { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; font-size: 0.76rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-2); }
+.svc-card__meta { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-2); }
 .svc-card__pris { font-family: var(--font-display); font-size: 1.25rem; letter-spacing: 0; text-transform: none; color: var(--text); white-space: nowrap; }
 .svc-card h3 { font-size: clamp(1.55rem, 1.3rem + 0.9vw, 2.2rem); }
 .svc-card h3 a { display: inline-flex; align-items: center; min-height: 44px; }
@@ -374,7 +381,7 @@ body.har-hero .site-header:not(.is-stuck) .site-header__in { color: var(--pa-mor
 .steg-layout__v p { color: var(--text-2); margin-bottom: 22px; }
 .steg-layout__bild { margin-top: 28px; }
 .steg-layout__bild img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-.steg-layout__bild figcaption { font-size: 0.8rem; color: var(--text-3); padding-top: 10px; }
+.steg-layout__bild figcaption { font-size: 0.85rem; color: var(--text-3); padding-top: 10px; }
 .steg { display: flex; flex-direction: column; }
 .steg__rad { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px 20px; padding: 26px 0; border-top: 1px solid var(--line); }
 .steg__rad:last-child { border-bottom: 1px solid var(--line); }
@@ -400,7 +407,8 @@ body.har-hero .site-header:not(.is-stuck) .site-header__in { color: var(--pa-mor
 .rec__stor { border-top: 1px solid var(--line-strong); padding-top: 26px; }
 .rec__stor blockquote { font-family: var(--font-display); font-size: clamp(1.7rem, 1.3rem + 1.6vw, 2.7rem); line-height: 1.14; letter-spacing: -0.01em; }
 .rec__stor blockquote::before { content: "”"; display: block; font-size: 3.2rem; line-height: 0.9; color: var(--accent); margin-bottom: 6px; }
-.rec__byline { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; margin-top: 20px; font-size: 0.84rem; color: var(--text-2); }
+.rec__byline { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 4px 16px; align-items: baseline; margin-top: 20px; font-size: 0.85rem; color: var(--text-2); }
+.rec__byline span:last-child { text-align: right; }
 .rec__byline strong { color: var(--text); font-weight: 600; letter-spacing: 0.02em; }
 .rec__sida { display: flex; flex-direction: column; gap: 26px; }
 .rec__liten { border-top: 1px solid var(--line); padding-top: 20px; }
@@ -413,7 +421,7 @@ body.har-hero .site-header:not(.is-stuck) .site-header__in { color: var(--pa-mor
 .band-bilder figure:nth-child(2) { margin-top: 44px; }
 .band-bilder figure:nth-child(3) { margin-top: 88px; }
 .band-bilder img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
-.band-bilder figcaption { padding-top: 10px; font-size: 0.8rem; color: var(--text-3); }
+.band-bilder figcaption { padding-top: 10px; font-size: 0.85rem; color: var(--text-3); }
 .salong-info { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: clamp(32px, 4vw, 56px); border-top: 1px solid var(--line); padding-top: 24px; }
 .salong-info h3 { font-size: 1.15rem; margin-bottom: 6px; }
 .salong-info p { font-size: 0.94rem; color: var(--text-2); }
@@ -448,10 +456,11 @@ body.har-hero .site-header:not(.is-stuck) .site-header__in { color: var(--pa-mor
 .boka-kort { background: var(--yta-3); border: 1px solid var(--line); border-left: 6px solid var(--accent); padding: clamp(20px, 3vw, 40px); box-shadow: var(--shadow-1); }
 .boka-kort__topp { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-bottom: 1px dashed var(--line-strong); padding-bottom: 16px; margin-bottom: 22px; }
 .boka-kort__topp strong { font-family: var(--font-display); font-weight: 400; font-size: 1.5rem; }
-.boka-kort__topp span { font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-3); align-self: center; }
+.boka-kort__topp span { font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3); align-self: center; }
 .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 16px; }
 .falt { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .falt--full { grid-column: 1 / -1; }
+.falt-hjalp { margin: 0; font-size: 0.78rem; line-height: 1.45; color: var(--text-3); }
 .falt label { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-2); }
 .falt input, .falt select, .falt textarea {
   width: 100%; min-height: 48px; padding: 12px 14px; background: var(--yta); border: 1px solid var(--line-strong);
@@ -465,8 +474,10 @@ body.har-hero .site-header:not(.is-stuck) .site-header__in { color: var(--pa-mor
 .form-fot { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 22px; }
 .form-fot p { font-size: 0.8rem; color: var(--text-3); max-width: 34ch; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-.form-status { margin-top: 18px; padding: 14px 16px; border-left: 4px solid var(--accent); background: var(--accent-tint); font-size: 0.95rem; display: none; }
-.form-status.is-ok, .form-status.is-fel { display: block; }
+.form-status { margin-top: 18px; padding: 14px 16px; border-left: 4px solid var(--accent); background: var(--accent-tint); font-size: 0.95rem; line-height: 1.55; display: none; scroll-margin-bottom: 24px; }
+.form-status.is-ok, .form-status.is-fel, .form-status.is-skickar { display: block; }
+.form-status.is-ok { font-weight: 500; }
+.form-status.is-skickar { border-left-color: var(--line-strong); background: var(--yta-2); color: var(--text-2); }
 .form-status.is-fel { border-left-color: #8a2c1c; background: #f6e2dc; }
 
 /* ---------------------------------------------------------- footer */
@@ -488,9 +499,9 @@ body.har-hero .site-header:not(.is-stuck) .site-header__in { color: var(--pa-mor
 .page-hero p { color: var(--text-2); font-size: var(--fs-lg); max-width: 48ch; }
 .page-hero__bild { position: relative; }
 .page-hero__bild img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-.page-hero__bild figcaption { font-size: 0.78rem; color: var(--text-3); padding-top: 10px; }
+.page-hero__bild figcaption { font-size: 0.85rem; color: var(--text-3); padding-top: 10px; }
 
-.brodsmulor { padding-top: calc(var(--header-h) + 12px); font-size: 0.78rem; letter-spacing: 0.06em; color: var(--text-3); }
+.brodsmulor { padding-top: calc(var(--header-h) + 12px); font-size: 0.85rem; letter-spacing: 0.04em; color: var(--text-3); }
 .brodsmulor ol { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
 .brodsmulor a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding-inline: 4px; color: var(--text-2); }
 .brodsmulor a:hover { color: var(--text); }
@@ -515,7 +526,7 @@ body.har-hero .site-header:not(.is-stuck) .site-header__in { color: var(--pa-mor
 
 .tjanst-bild { width: 100%; }
 .tjanst-bild img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-.tjanst-bild figcaption { font-size: 0.78rem; color: var(--text-3); padding-top: 10px; }
+.tjanst-bild figcaption { font-size: 0.85rem; color: var(--text-3); padding-top: 10px; }
 .tjanst-tvaspalt { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(26px, 4vw, 64px); align-items: start; }
 .tjanst-tvaspalt h2 { max-width: 16ch; margin-bottom: 18px; }
 
@@ -617,7 +628,7 @@ body.har-hero .site-header:not(.is-stuck) .site-header__in { color: var(--pa-mor
 .tryggkort { border-top: 1px solid var(--line-strong); padding-top: 16px; }
 .tryggkort h3 { font-size: 1.25rem; margin-bottom: 8px; }
 .tryggkort p { font-size: 0.94rem; color: var(--text-2); }
-.tryggnot { margin-top: 22px; font-size: 0.82rem; color: var(--text-3); max-width: 70ch; }
+.tryggnot { margin-top: 22px; font-size: 0.85rem; color: var(--text-3); max-width: 70ch; }
 
 /* ---------------------------------------------------------- responsivt */
 @media (max-width: 1080px) {
@@ -628,7 +639,10 @@ body.har-hero .site-header:not(.is-stuck) .site-header__in { color: var(--pa-mor
 }
 
 @media (max-width: 940px) {
-  .nav, .header-cta { display: none; }
+  .nav { display: none; }
+  .header-cta { display: inline-flex; min-height: 44px; padding: 10px 14px; font-size: 0.78rem; letter-spacing: 0.02em; white-space: nowrap; }
+  .header-cta::after { display: none; }
+  .site-header__in { gap: 12px; }
   .burger { display: inline-flex; }
   .intro__grid { grid-template-columns: minmax(0, 1fr); }
   .intro__etikett { position: static; }
@@ -656,7 +670,12 @@ body.har-hero .site-header:not(.is-stuck) .site-header__in { color: var(--pa-mor
   :root { --section: 56px; --header-h: 112px; }
   .topbar__in span:first-child { display: none; }
   .topbar__in { justify-content: center; }
-  .site-header__in { min-height: 68px; }
+  .site-header__in { min-height: 68px; gap: 10px; }
+  .logo__sub { display: none; }
+  .logo__name { font-size: 0.95rem; }
+  .burger { padding: 8px 10px; gap: 8px; }
+  .rec__byline { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .rec__byline span:last-child { text-align: left; }
   .pris__prickar { display: none; }
   .pris__rad { justify-content: space-between; gap: 12px; }
   .pris__namn { flex: 1; }
@@ -695,11 +714,18 @@ body.har-hero .site-header:not(.is-stuck) .site-header__in { color: var(--pa-mor
 }
 
 @media (max-width: 380px) {
+  .topbar { font-size: 0.72rem; letter-spacing: 0.02em; }
   .logo__sub { letter-spacing: 0.16em; }
+  .logo__name { font-size: 0.92rem; }
+  .header-cta { padding: 10px 10px; font-size: 0.74rem; }
   .hero h1 { font-size: 2.7rem; }
   .tjanst-rad { grid-template-columns: minmax(0, 1fr); }
   .tjanst-rad__nr { display: none; }
   .tjanst-rad h3, .tjanst-rad p, .tjanst-rad__pris { grid-column: 1; }
+}
+
+@media (max-width: 365px) {
+  .burger { font-size: 0; gap: 0; padding: 9px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

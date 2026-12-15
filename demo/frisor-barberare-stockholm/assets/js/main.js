@@ -112,6 +112,12 @@ var LEAD_SITE = 'frisor-barberare-stockholm';
       if (!status) return;
       status.textContent = text;
       status.className = 'form-status' + (cls ? ' ' + cls : '');
+      /* Visa alltid svaret för användaren: statusen kan hamna under skärmkanten
+         när knappen ligger längst ned i viewporten. */
+      var lugn = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (text) {
+        status.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: lugn ? 'auto' : 'smooth' });
+      }
     }
 
     form.addEventListener('submit', function (e) {
@@ -146,7 +152,7 @@ var LEAD_SITE = 'frisor-barberare-stockholm';
       };
 
       if (submitBtn) submitBtn.disabled = true;
-      setStatus('Skickar din förfrågan …', '');
+      setStatus('Skickar din förfrågan …', 'is-skickar');
 
       fetch(LEAD_ENDPOINT, {
         method: 'POST',
