@@ -205,7 +205,7 @@ button, input, select, textarea { font: inherit; }
 .topbar { background: var(--yta-dark); color: var(--on-dark); font-size: 0.875rem; }
 .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 42px; padding-block: 4px; }
 .topbar p { margin: 0; }
-.topbar a { color: var(--on-dark); font-weight: 600; display: inline-flex; align-items: center; min-height: 40px; min-width: 44px; }
+.topbar a { color: var(--on-dark); font-weight: 600; display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
 .topbar-meta { color: var(--on-dark-muted); }
 
 .site-header { position: sticky; top: 0; z-index: 100; background: hsla(40, 38%, 97%, .94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line-soft); }
@@ -232,8 +232,8 @@ body.menu-open .menu-toggle span::after { transform: translateY(-6px) rotate(-45
 
 .drawer-backdrop { position: fixed; inset: 0; z-index: 140; background: hsla(190, 45%, 9%, .55); opacity: 0; transition: opacity .2s ease; }
 .drawer-backdrop.is-open { opacity: 1; }
-.drawer { position: fixed; top: 0; right: 0; bottom: 0; z-index: 150; width: min(88vw, 380px); background: var(--yta); padding: 24px; display: flex; flex-direction: column; gap: 6px; overflow-y: auto; transform: translateX(100%); transition: transform .22s ease; box-shadow: var(--shadow-3); }
-.drawer.is-open { transform: translateX(0); }
+.drawer { visibility: hidden; transition: transform .22s ease, visibility 0s linear .22s; position: fixed; top: 0; right: 0; bottom: 0; z-index: 150; width: min(88vw, 380px); background: var(--yta); padding: 24px; display: flex; flex-direction: column; gap: 6px; overflow-y: auto; transform: translateX(100%); transition: transform .22s ease; box-shadow: var(--shadow-3); }
+.drawer.is-open { visibility: visible; transform: translateX(0); transition: transform .22s ease, visibility 0s; }
 .drawer-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
 .drawer-title { font-family: var(--font-display); font-size: 1.35rem; color: var(--rubrik); }
 .drawer-close { width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--yta); font-size: 1.4rem; line-height: 1; cursor: pointer; color: var(--rubrik); }
@@ -272,11 +272,11 @@ body.menu-open .menu-toggle span::after { transform: translateY(-6px) rotate(-45
 /* ------------------------------------------------------------- Komponenter */
 /* Tjänstekort */
 .service-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-.service-card { display: flex; flex-direction: column; gap: 12px; background: #FFFFFF; border: 1px solid var(--line-soft); border-radius: var(--r-card); padding: clamp(22px, 3vw, 32px); text-decoration: none; color: var(--text); transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+.service-card { display: flex; flex-direction: column; gap: 12px; background: #FFFFFF; border: 1px solid var(--line); box-shadow: var(--shadow-1); border-radius: var(--r-card); padding: clamp(22px, 3vw, 32px); text-decoration: none; color: var(--text); transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
 .service-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-2); border-color: var(--line); color: var(--text); }
-.service-card-kicker { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--petrol-700); }
+.service-card-kicker { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--petrol-700); }
 .service-card h3 { color: var(--rubrik); }
-.service-card p { margin: 0; color: var(--text-muted); font-size: 0.97rem; }
+.service-card p { margin: 0; color: var(--sandy-700); font-size: 0.97rem; }
 .service-card-foot { margin-top: auto; padding-top: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line-soft); font-size: 0.9rem; }
 .service-card-price { font-weight: 600; color: var(--rubrik); }
 .service-card .link-arrow { min-height: 44px; }
@@ -527,12 +527,31 @@ body.menu-open .menu-toggle span::after { transform: translateY(-6px) rotate(-45
 /* --------------------------------------------------- Runda 2: rättelser */
 /* Förhindra att långa ord i rubriker spränger mobilayouten */
 .masthead-grid > * { min-width: 0; }
-.masthead h1, .masthead-lede { overflow-wrap: break-word; }
+.masthead-lede { overflow-wrap: break-word; }
+/* Rubriker radbryts bara mellan ord; långord hanteras med mindre grad på smal mobil */
+.masthead h1 { overflow-wrap: normal; }
 @media (max-width: 520px) {
   .masthead h1 { font-size: clamp(1.75rem, 1.35rem + 2.6vw, 2.35rem); hyphens: auto; }
+}
+@media (max-width: 360px) {
+  .masthead h1 { font-size: clamp(1.45rem, 7.4vw, 1.75rem); overflow-wrap: break-word; }
 }
 /* Tryckytor: taggar och kontaktlänkar i sidfoten minst 44x44 */
 a.tag { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding: 8px 14px; }
 .footer-col p a, .footer-col a { min-height: 44px; }
 .check { min-height: 44px; align-items: center; }
 .check input { width: 24px; height: 24px; }
+
+/* --------------------------------------------------- Runda 3: läsbarhet */
+/* Tydligare kort mot ivory + minst 14 px text i kort, bildtexter och sidfot på mobil */
+.service-card .service-card-foot { color: var(--sandy-700); }
+@media (max-width: 720px) {
+  .service-card p, .service-card-foot { font-size: 0.94rem; }
+  .service-card-kicker, .team-card-role { font-size: 0.875rem; letter-spacing: 0.1em; }
+  .figure figcaption, .banner figcaption, .trust-media figcaption, .quote-card figcaption,
+  .gallery-item figcaption { font-size: 0.9rem; }
+  .footer-brand p, .footer-col a, .footer-col p, .footer-col h3,
+  .footer-legal, .footer-legal a { font-size: 0.9rem; }
+  .tag, .pill, .price-note, .price-row-note, .calc-hint { font-size: 0.9rem; }
+  .hero-note, .hero-caption, .drawer-contact { font-size: 0.9rem; }
+}
