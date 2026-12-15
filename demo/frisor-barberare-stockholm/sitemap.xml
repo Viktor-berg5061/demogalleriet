@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://frisorbarberare.se/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://frisorbarberare.se/tjanster/index.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://frisorbarberare.se/tjanster/klippning.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://frisorbarberare.se/tjanster/barberare.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://frisorbarberare.se/tjanster/fargning.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://frisorbarberare.se/tjanster/styling.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://frisorbarberare.se/tjanster/behandling.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://frisorbarberare.se/om-oss.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://frisorbarberare.se/kontakt.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://frisorbarberarestockholm.se/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://frisorbarberarestockholm.se/tjanster/index.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://frisorbarberarestockholm.se/tjanster/klippning.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://frisorbarberarestockholm.se/tjanster/fargning.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://frisorbarberarestockholm.se/tjanster/barberare.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://frisorbarberarestockholm.se/tjanster/bruduppsattning.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://frisorbarberarestockholm.se/tjanster/hudvard.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://frisorbarberarestockholm.se/om-oss.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://frisorbarberarestockholm.se/kontakt.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
 </urlset>

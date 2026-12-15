@@ -1,137 +1,172 @@
-/* ============================================================================
-   Frisör & Barberare Stockholm — beteende
-   ----------------------------------------------------------------------------
-   1. LEAD_ENDPOINT — kontakt- och bokningsformuläret skickar hit (POST, JSON).
-      Byt strängen nedan mot kundens egen mottagare (Formspree, Make, egen server).
-   2. Mobilmeny (öppna/stäng, Escape, klick på skuggan).
-   3. Genomskinligt sidhuvud över hjältebilden som blir fast vid scroll.
+/* ==========================================================================
+   Frisör & Barberare Stockholm — main.js
+   Formulär: bokningsförfrågningar och kontakt skickas som JSON (POST).
+
+   ÄNDRA HÄR VID PUBLICERING
+   LEAD_ENDPOINT är mottagaren för alla formulär på sajten.
+   Den svarar med JSON och HTTP 200.
    ========================================================================== */
 
-var LEAD_ENDPOINT = "https://hermes-web-db.webbtjanst.com/lead?site=frisor-barberare-stockholm";
-var SITE_KEY = "frisor-barberare-stockholm";
-
-var KONTAKT = {
-  telefon: "08-411 60 90",
-  telefonHref: "+4684116090",
-  epost: "boka@frisorbarberare.se"
-};
+var LEAD_ENDPOINT = 'https://hermes-web-db.webbtjanst.com/lead?site=frisor-barberare-stockholm';
+var LEAD_SITE = 'frisor-barberare-stockholm';
 
 (function () {
-  "use strict";
+  'use strict';
 
-  function $(sel, rot) { return (rot || document).querySelector(sel); }
-  function $$(sel, rot) { return Array.prototype.slice.call((rot || document).querySelectorAll(sel)); }
+  document.documentElement.classList.add('js');
 
-  /* --------------------------------------------------------- 1. sidhuvud */
-  function initTopp() {
-    var topp = $(".topp");
-    if (!topp || !topp.classList.contains("topp--over")) return;
-    function uppdatera() {
-      if (window.scrollY > 60) topp.classList.add("topp--fast");
-      else topp.classList.remove("topp--fast");
-    }
-    uppdatera();
-    window.addEventListener("scroll", uppdatera, { passive: true });
+  /* ------------------------------------------------------------ header */
+  var header = document.getElementById('site-header');
+  var topbar = document.querySelector('.topbar');
+
+  function onScroll() {
+    var stuck = window.scrollY > 48;
+    if (header) header.classList.toggle('is-stuck', stuck);
+    if (topbar) topbar.classList.toggle('is-dold', stuck);
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* ------------------------------------------------------------ mobilmeny */
+  var burger = document.querySelector('.burger');
+  var drawer = document.getElementById('mobilmeny');
+  var backdrop = document.getElementById('meny-backdrop');
+  var closeBtn = document.querySelector('.mobilmeny__stang');
+
+  function openMenu() {
+    if (!drawer || !backdrop || !burger) return;
+    backdrop.classList.add('is-open');
+    drawer.classList.add('is-open');
+    drawer.setAttribute('aria-hidden', 'false');
+    burger.setAttribute('aria-expanded', 'true');
+    burger.setAttribute('aria-label', 'Stäng menyn');
+    document.body.style.overflow = 'hidden';
+    if (closeBtn) closeBtn.focus();
   }
 
-  /* ---------------------------------------------------------- 2. mobilmeny */
-  function initMeny() {
-    var meny = $("#meny");
-    var knapp = $(".burgare");
-    var skugga = $(".meny__skugga");
-    if (!meny || !knapp) return;
+  function closeMenu(returnFocus) {
+    if (!drawer || !backdrop || !burger) return;
+    drawer.classList.remove('is-open');
+    backdrop.classList.remove('is-open');
+    drawer.setAttribute('aria-hidden', 'true');
+    burger.setAttribute('aria-expanded', 'false');
+    burger.setAttribute('aria-label', 'Öppna menyn');
+    document.body.style.overflow = '';
+    if (returnFocus) burger.focus();
+  }
 
-    function oppna() {
-      meny.classList.add("ar-oppen");
-      if (skugga) skugga.classList.add("ar-oppen");
-      knapp.setAttribute("aria-expanded", "true");
-      document.documentElement.style.overflow = "hidden";
-      var forsta = $(".meny__stang", meny);
-      if (forsta) forsta.focus();
-    }
-    function stang() {
-      meny.classList.remove("ar-oppen");
-      if (skugga) skugga.classList.remove("ar-oppen");
-      knapp.setAttribute("aria-expanded", "false");
-      document.documentElement.style.overflow = "";
-      knapp.focus();
-    }
-
-    knapp.addEventListener("click", function () {
-      if (meny.classList.contains("ar-oppen")) stang(); else oppna();
+  if (burger && drawer && backdrop) {
+    burger.addEventListener('click', function () {
+      if (drawer.classList.contains('is-open')) closeMenu(true); else openMenu();
     });
-    if (skugga) skugga.addEventListener("click", stang);
-    var slutare = $(".meny__stang", meny);
-    if (slutare) slutare.addEventListener("click", stang);
-    $$(".meny a", meny).forEach(function (a) { a.addEventListener("click", stang); });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && meny.classList.contains("ar-oppen")) stang();
+    if (closeBtn) closeBtn.addEventListener('click', function () { closeMenu(true); });
+    backdrop.addEventListener('click', function () { closeMenu(true); });
+    drawer.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () { closeMenu(false); });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && drawer.classList.contains('is-open')) closeMenu(true);
     });
   }
 
-  /* --------------------------------------------------------- 3. formulär */
-  function initForm() {
-    $$("form[data-lead]").forEach(function (form) {
-      var knapp = $("button[type=submit]", form);
-      var status = $(".formstatus", form);
-      var original = knapp ? knapp.textContent : "";
+  /* ------------------------------------------------------------ scroll-reveal */
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && reveals.length) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in-view'); io.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('in-view'); });
+  }
 
-      function visa(klass, html) {
-        if (!status) return;
-        status.className = "formstatus formstatus--" + klass;
-        status.innerHTML = html;
+  /* ------------------------------------------------------------ formulär */
+  document.querySelectorAll('form[data-lead]').forEach(function (form) {
+    var status = form.querySelector('.form-status');
+    var submitBtn = form.querySelector('button[type="submit"]');
+
+    /* Förvald behandling och frisör från länk, t.ex. ?tjanst=fargning#boka */
+    var params = new URLSearchParams(window.location.search);
+    var tjanstAlias = {
+      klippning: 'Klippning',
+      fargning: 'Färgning',
+      barberare: 'Barberare',
+      brud: 'Bruduppsättning',
+      hudvard: 'Hudvård'
+    };
+    function valj(selectName, varde) {
+      if (!varde) return;
+      var sel = form.querySelector('[name="' + selectName + '"]');
+      if (!sel || sel.tagName !== 'SELECT') return;
+      Array.prototype.forEach.call(sel.options, function (o) {
+        if (o.value === varde || o.value.toLowerCase() === varde.toLowerCase()) sel.value = o.value;
+      });
+    }
+    var forval = params.get('tjanst');
+    if (forval) valj('tjanst', tjanstAlias[forval.toLowerCase()] || forval);
+    valj('frisor', params.get('frisor'));
+
+    function setStatus(text, cls) {
+      if (!status) return;
+      status.textContent = text;
+      status.className = 'form-status' + (cls ? ' ' + cls : '');
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
       }
 
-      form.addEventListener("submit", function (e) {
-        e.preventDefault();
+      /* Honeypot: dolt fält som riktiga besökare aldrig fyller i. */
+      var honey = form.querySelector('[name="_gotcha"]');
+      if (honey && honey.value.trim() !== '') {
+        form.reset();
+        setStatus('Tack! Din bokningsförfrågan är skickad. Vi hör av oss inom en arbetsdag.', 'is-ok');
+        return;
+      }
 
-        var data = {};
-        $$("input, select, textarea", form).forEach(function (el) {
-          if (!el.name) return;
-          if (el.type === "checkbox") { if (el.checked) data[el.name] = el.value || "ja"; return; }
-          if (el.type === "radio" && !el.checked) return;
-          data[el.name] = el.value;
-        });
+      var fd = new FormData(form);
+      var payload = {
+        site: LEAD_SITE,
+        name: String(fd.get('namn') || ''),
+        phone: String(fd.get('telefon') || ''),
+        email: String(fd.get('epost') || ''),
+        service: String(fd.get('tjanst') || ''),
+        preferred_date: String(fd.get('datum') || ''),
+        preferred_time: String(fd.get('tid') || ''),
+        stylist: String(fd.get('frisor') || ''),
+        message: String(fd.get('meddelande') || ''),
+        page: window.location.pathname,
+        submitted_at: new Date().toISOString()
+      };
 
-        if (data.foretag_pagaende !== undefined && String(data.foretag_pagaende).trim() !== "") return;
+      if (submitBtn) submitBtn.disabled = true;
+      setStatus('Skickar din förfrågan …', '');
 
-        if (!data.namn || !data.telefon) {
-          visa("fel", "Fyll i namn och telefon, så ringer vi upp och bekräftar tiden.");
-          return;
-        }
-
-        data.sida = location.pathname;
-        data.tid = new Date().toISOString();
-        data.site = SITE_KEY;
-
-        if (knapp) { knapp.disabled = true; knapp.textContent = "Skickar …"; }
-        if (status) status.className = "formstatus";
-
-        fetch(LEAD_ENDPOINT, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(data)
-        }).then(function (svar) {
-          if (!svar.ok) throw new Error("HTTP " + svar.status);
+      fetch(LEAD_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+        .then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json().catch(function () { return {}; });
+        })
+        .then(function () {
           form.reset();
-          visa("ok", "<strong>Tack, " + (data.namn || "") + "!</strong> Förfrågan är skickad. " +
-            "Vi ringer dig inom en arbetsdag och bekräftar tiden. " +
-            "Vill du ha en tid snabbare? Ring " +
-            '<a href="tel:' + KONTAKT.telefonHref + '">' + KONTAKT.telefon + "</a>.");
-        }).catch(function () {
-          visa("fel", "Förfrågan gick inte fram. Försök igen om en stund, eller ring " +
-            '<a href="tel:' + KONTAKT.telefonHref + '">' + KONTAKT.telefon + "</a> " +
-            "så bokar vi tiden direkt.");
-        }).then(function () {
-          if (knapp) { knapp.disabled = false; knapp.textContent = original; }
+          setStatus('Tack! Din bokningsförfrågan är skickad. Vi hör av oss med en bekräftad tid inom en arbetsdag.', 'is-ok');
+        })
+        .catch(function () {
+          setStatus('Något gick fel och förfrågan skickades inte. Ring 08-411 60 90 så bokar vi din tid direkt.', 'is-fel');
+        })
+        .finally(function () {
+          if (submitBtn) submitBtn.disabled = false;
         });
-      });
     });
-  }
-
-  document.addEventListener("DOMContentLoaded", function () {
-    initTopp();
-    initMeny();
-    initForm();
   });
 })();

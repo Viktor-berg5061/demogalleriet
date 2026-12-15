@@ -17,4 +17,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://frisorbarberare.se/sitemap.xml
+Sitemap: https://frisorbarberarestockholm.se/sitemap.xml
