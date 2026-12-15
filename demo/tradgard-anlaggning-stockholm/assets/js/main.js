@@ -118,7 +118,7 @@ var SITE_KEY = "tradgard-anlaggning-stockholm";
           return res.json().catch(function () { return {}; });
         })
         .then(function () {
-          form.hidden = true;
+          form.classList.add("skickad");
           visaSvar(
             "Tack, förfrågan är skickad.",
             "Vi läser den samma arbetsdag och svarar med förslag på tid för platsbesök. Brådskande? Ring " + fonsterText() + ".",
@@ -129,6 +129,7 @@ var SITE_KEY = "tradgard-anlaggning-stockholm";
           svar.scrollIntoView({ behavior: "smooth", block: "center" });
         })
         .catch(function () {
+          form.classList.remove("skickad");
           if (skicka) {
             skicka.disabled = false;
             skicka.textContent = text;

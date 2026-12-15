@@ -54,7 +54,7 @@
   --t-ingress: clamp(1.1rem, 1.02rem + 0.45vw, 1.28rem);
   --t-h3: clamp(1.14rem, 1.04rem + 0.5vw, 1.34rem);
   --t-h2: clamp(1.85rem, 1.2rem + 2.5vw, 3.05rem);
-  --t-h1: clamp(2.45rem, 1.25rem + 4.6vw, 4.65rem);
+  --t-h1: clamp(2.4rem, 1.25rem + 4.2vw, 4.2rem);
 
   /* --- luft och mått --- */
   --sektionsluft: clamp(3.25rem, 1.9rem + 5.2vw, 6rem);
@@ -439,7 +439,7 @@ strong {
 
 .herobild {
   width: 100%;
-  height: clamp(340px, 47vh, 560px);
+  height: clamp(290px, 40vh, 520px);
   object-fit: cover;
   object-position: 64% 10%;
 }
@@ -455,7 +455,7 @@ strong {
 
 .herokort {
   max-width: 800px;
-  padding: clamp(22px, 3vw, 46px);
+  padding: clamp(18px, 2.6vw, 38px);
   background: var(--yta);
   border-radius: var(--kant);
   box-shadow: var(--skugga);
@@ -465,7 +465,7 @@ strong {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin: 0 0 14px;
+  margin: 0 0 10px;
   font-family: var(--mono);
   font-size: var(--t-mikro);
   letter-spacing: 0.16em;
@@ -475,10 +475,14 @@ strong {
 
 .herolede {
   font-size: var(--t-ingress);
-  line-height: 1.6;
+  line-height: 1.55;
   color: var(--text);
   max-width: 60ch;
-  margin-top: var(--luft-m);
+  margin-top: clamp(10px, 1.2vw, 20px);
+}
+
+.herokort .knapprad {
+  margin-top: clamp(14px, 1.6vw, 22px);
 }
 
 /* ============================ sifferband ============================ */
@@ -1333,6 +1337,18 @@ figure {
   border-left-color: var(--rost-600);
 }
 
+/* Efter lyckad inskickning: göm fälten men behåll kvittot synligt i panelen. */
+.offertform.skickad .faltgrid,
+.offertform.skickad .samtycke,
+.offertform.skickad > button,
+.offertform.skickad > .prisnot {
+  display: none;
+}
+
+.offertform.skickad .svar {
+  margin-top: 0;
+}
+
 .svar a {
   display: inline-flex;
   align-items: center;
@@ -1357,6 +1373,14 @@ figure {
   background: var(--skog-900);
   color: var(--text-ljus-dampad);
   padding-block: clamp(2.4rem, 4vw, 4rem) 1.6rem;
+}
+
+.sidfot .logotyp strong {
+  color: var(--text-ljus);
+}
+
+.sidfot .logotyp em {
+  color: var(--text-ljus-dampad);
 }
 
 .sidfot h2 {
