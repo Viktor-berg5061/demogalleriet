@@ -130,10 +130,15 @@ var STANDARD_FAKTOR = { enkel: 0.9, standard: 1.0, hog: 1.22 };
       var krav = form.querySelectorAll("[required]");
       for (var i = 0; i < krav.length; i++) {
         var f = krav[i];
-        var tomt = !f.value || !String(f.value).trim();
-        var daligt = tomt;
-        if (!tomt && f.type === "email") daligt = !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(f.value);
-        if (!tomt && f.type === "tel") daligt = String(f.value).replace(/\D/g, "").length < 7;
+        var daligt;
+        if (f.type === "checkbox") {
+          daligt = !f.checked;
+        } else {
+          var tomt = !f.value || !String(f.value).trim();
+          daligt = tomt;
+          if (!tomt && f.type === "email") daligt = !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(f.value);
+          if (!tomt && f.type === "tel") daligt = String(f.value).replace(/\D/g, "").length < 7;
+        }
         markera(f, daligt);
         if (daligt) fel.push(f);
       }

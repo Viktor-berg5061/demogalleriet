@@ -21,7 +21,7 @@ Varje fil är beskuren till exakt de mått som anges i `width`/`height` i koden.
 | `idx-proj-4.webp` | 720×540 | 8830265 | https://www.pexels.com/photo/8830265/ |
 | `kal-1.webp` | 1400×700 | 834892 | https://www.pexels.com/photo/834892/ |
 | `kal-2.webp` | 900×675 | 28231804 | https://www.pexels.com/photo/28231804/ |
-| `kon-1.webp` | 1400×700 | 23230880 | https://www.pexels.com/photo/23230880/ |
+| `kon-1.webp` | 1600×800 | 14169558 | https://www.pexels.com/photo/14169558/ |
 | `kon-2.webp` | 900×675 | 37299043 | https://www.pexels.com/photo/37299043/ |
 | `om-1.webp` | 1400×700 | 7480718 | https://www.pexels.com/photo/7480718/ |
 | `om-2.webp` | 900×675 | 8447892 | https://www.pexels.com/photo/8447892/ |
